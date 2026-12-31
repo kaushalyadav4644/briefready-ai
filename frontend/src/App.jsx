@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 
@@ -13,6 +12,7 @@ import DependencyGraphPage from "./pages/DependencyGraphPage";
 
 import SystemCopilot from "./components/system-copilot/SystemCopilot";
 
+// Protected pages
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -27,6 +27,7 @@ function ProtectedRoute({ children }) {
   return user ? children : <Navigate to="/login" replace />;
 }
 
+// Public pages
 function PublicRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -42,9 +43,12 @@ function PublicRoute({ children }) {
 }
 
 export default function App() {
+  const { user, loading } = useAuth();
+
   return (
     <>
       <Routes>
+        {/* Authentication */}
         <Route
           path="/login"
           element={
@@ -63,6 +67,7 @@ export default function App() {
           }
         />
 
+        {/* Dashboard */}
         <Route
           path="/dashboard"
           element={
@@ -72,6 +77,7 @@ export default function App() {
           }
         />
 
+        {/* Projects */}
         <Route
           path="/projects"
           element={
@@ -81,6 +87,7 @@ export default function App() {
           }
         />
 
+        {/* New Analysis */}
         <Route
           path="/analysis/new"
           element={
@@ -90,6 +97,7 @@ export default function App() {
           }
         />
 
+        {/* Analysis Results */}
         <Route
           path="/analysis/:id"
           element={
@@ -99,6 +107,7 @@ export default function App() {
           }
         />
 
+        {/* Settings */}
         <Route
           path="/settings"
           element={
@@ -108,6 +117,7 @@ export default function App() {
           }
         />
 
+        {/* Dependency Graph */}
         <Route
           path="/projects/:projectId/dependency-graph"
           element={
@@ -117,6 +127,7 @@ export default function App() {
           }
         />
 
+        {/* Default routes */}
         <Route
           path="/"
           element={<Navigate to="/dashboard" replace />}
@@ -128,10 +139,8 @@ export default function App() {
         />
       </Routes>
 
-      {/* Global Floating AI Copilot */}
-      <ProtectedRoute>
-        <SystemCopilot />
-      </ProtectedRoute>
+      {/* Show AI Copilot only for authenticated users */}
+      {!loading && user && <SystemCopilot />}
     </>
   );
 }
